@@ -1,0 +1,259 @@
+:root {
+    /* Define Glassmorphism Colors and Properties */
+    --bg-start: #ADD8E6; 
+    --bg-end: #F0F8FF; 
+    --glass-bg: rgba(255, 255, 255, 0.2); 
+    --accent-blue: #99ccff;
+    --border-color: rgba(255, 255, 255, 0.4);
+    --shadow-main: 0 8px 32px rgba(0, 0, 0, 0.1);
+    --shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --neon-glow: 0 0 12px var(--accent-blue), 0 0 25px rgba(153, 204, 255, 0.5);
+    --border-radius: 16px;
+}
+
+/* --- Base & Background (Full Viewport Fit) --- */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+    width: 100vw; 
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; 
+    box-sizing: border-box;
+}
+
+/* --- Glassmorphism Base Style --- */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px); 
+    -webkit-backdrop-filter: blur(14px); 
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-main), var(--shadow-inner);
+    transition: all 0.3s ease;
+}
+
+/* --- App Container & Layout (CSS Grid) --- */
+#app-container {
+    display: grid;
+    grid-template-columns: 90px 1fr; 
+    width: 100vw; 
+    height: 100vh; 
+    gap: 15px;
+    padding: 10px; 
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --- Left Toolbar (Vertical Scroll Enabled) --- */
+#left-toolbar {
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0;
+    align-items: center;
+    box-shadow: var(--shadow-main); 
+    overflow-y: auto; 
+    overflow-x: hidden;
+}
+
+.logo-area {
+    color: #4682B4;
+    font-weight: 700;
+    font-size: 16px;
+    padding: 10px 0;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px white, 0 0 1px rgba(0, 0, 0, 0.2);
+    flex-shrink: 0;
+}
+
+.tool-btn, .action-btn {
+    width: 80%;
+    padding: 10px 5px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.6); 
+    cursor: pointer;
+    font-size: 14px;
+    color: #333;
+    font-weight: 600;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.tool-btn:hover, .action-btn:hover {
+    background: white;
+    box-shadow: var(--neon-glow);
+    transform: scale(1.05);
+}
+
+.tool-btn.active {
+    background: var(--accent-blue);
+    color: white;
+    box-shadow: var(--neon-glow);
+    transform: scale(1.05);
+}
+
+/* --- Top Toolbar (FIXED: Compact Layout to prevent scroll and ensure button visibility) --- */
+#top-toolbar {
+    display: flex;
+    padding: 8px 15px; 
+    align-items: center;
+    gap: 10px; 
+    flex-shrink: 0;
+    z-index: 10;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 3px; 
+    white-space: nowrap;
+    color: #333;
+}
+
+/* Compact input sizes */
+#brush-size {
+    width: 80px; 
+}
+#color-picker {
+    width: 30px; 
+    height: 30px;
+    padding: 0;
+    border-radius: 5px;
+}
+#glow-mode {
+    padding: 5px;
+    width: 100px; 
+}
+#color-swatches {
+    display: flex;
+    gap: 5px; 
+}
+.swatch {
+    width: 20px; 
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Action button sizing correction */
+.action-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+#clear-btn {
+    flex-grow: 0; /* FIX: Prevents this button from stretching to fill all empty space */
+}
+#save-btn {
+    flex-shrink: 0; 
+}
+
+/* --- Canvas Area and Effects --- */
+#canvas-wrapper {
+    flex-grow: 1;
+    position: relative;
+    background: white; 
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15), 0 0 0 5px rgba(255, 255, 255, 0.5); 
+}
+
+#drawing-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#brush-preview {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0.8;
+    transform: translate(-50%, -50%);
+    box-shadow: var(--neon-glow);
+    transition: width 0.05s, height 0.05s, background-color 0.1s; 
+}
+
+/* Save Popup */
+#save-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    padding: 20px 30px;
+    color: white;
+    background: #008080;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    font-size: 1.2em;
+    font-weight: bold;
+    box-shadow: var(--neon-glow);
+}
+#save-popup.show {
+    animation: popup 1.5s forwards;
+}
+
+@keyframes popup {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* --- Responsive/Mobile Adjustments --- */
+@media (max-width: 768px) {
+    #app-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto; 
+        height: 100vh;
+        width: 100vw;
+        gap: 10px;
+        padding: 5px;
+    }
+
+    #left-toolbar {
+        order: 3; 
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 5px 0;
+        overflow-y: visible; 
+        flex-wrap: wrap; 
+    }
+    
+    #top-toolbar {
+        order: 1;
+        padding: 8px 10px;
+        gap: 5px;
+    }
+    
+    #brush-size { width: 50px; }
+    #glow-mode { width: 80px; }
+    #color-swatches { display: none; } 
+    .desktop-only { display: none; } 
+
+    .logo-area, hr {
+        display: none;
+    }
+    
+    .tool-btn, .action-btn {
+        width: 30%; 
+        flex-grow: 1;
+        margin: 4px;
+        padding: 6px 4px;
+        font-size: 10px;
+    }
+}

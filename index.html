@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagicDraw 3D – Paint. Glow. Create. 💫</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app-container">
+
+        <nav id="left-toolbar" class="glass-panel">
+            <div class="logo-area">MagicDraw 3D 🪄</div>
+            
+            <button class="tool-btn active" data-tool="pencil">✏️ Pencil</button>
+            <button class="tool-btn" data-tool="pen">🖊️ Pen</button>
+            <button class="tool-btn" data-tool="paintbrush">🖌️ Brush</button>
+            <button class="tool-btn" data-tool="spray">🌫️ Spray</button>
+            <hr>
+            <button class="tool-btn" data-tool="rectangle">▭ Rect</button>
+            <button class="tool-btn" data-tool="circle">⚪ Circle</button>
+            <button class="tool-btn" data-tool="star">⭐ Star</button>
+            <hr>
+            <button class="tool-btn" data-tool="text">🔤 Text</button>
+            <button class="tool-btn" data-tool="eraser">🧽 Eraser</button>
+            <hr>
+            <button id="undo-btn" class="action-btn">↶ Undo</button>
+            <button id="redo-btn" class="action-btn">↷ Redo</button>
+        </nav>
+
+        <div id="main-content">
+            <header id="top-toolbar" class="glass-panel">
+                <div class="control-group">
+                    <label>Size:</label>
+                    <input type="range" id="brush-size" min="1" max="50" value="10">
+                </div>
+                <div class="control-group">
+                    <label>Color:</label>
+                    <input type="color" id="color-picker" value="#99ccff">
+                </div>
+                <div id="color-swatches">
+                    <div class="swatch" style="background-color: #ADD8E6;" data-color="#ADD8E6"></div>
+                    <div class="swatch" style="background-color: #FFB6C1;" data-color="#FFB6C1"></div>
+                    <div class="swatch" style="background-color: #FFFF99;" data-color="#FFFF99"></div>
+                </div>
+                <div class="control-group">
+                    <label>Glow Mode:</label>
+                    <select id="glow-mode">
+                        <option value="Off">Off</option>
+                        <option value="Soft Halo" selected>Soft Halo</option>
+                        <option value="White Neon">White Neon</option>
+                    </select>
+                </div>
+                <button id="clear-btn" class="action-btn desktop-only">🗑️ Clear</button>
+                <button id="save-btn" class="action-btn primary">💾 Save Image</button>
+            </header>
+        
+            <div id="canvas-wrapper">
+                <canvas id="drawing-canvas"></canvas>
+                <div id="brush-preview" class="glass-panel"></div>
+                <textarea id="text-input-box" placeholder="Type your glowing text here..." style="display: none;"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div id="save-popup" class="glass-panel">
+        Save Completed! ✨
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
